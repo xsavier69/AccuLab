@@ -16,11 +16,23 @@ export function getStaticPaths() {
 interface Props { p: PaginaExamen }
 const { p } = Astro.props;
 const path = `/examenes/${p.slug}`;
-const full = `${p.tituloSeo} en Cuenca: Precio y Preparación | Accu-Lab`;
-const title = full.length > 65 ? `${p.tituloSeo} en Cuenca: Precio y Preparación` : full;
 const cs = componentes(p);
 const pr = precioPagina(p);
+// El precio va en el title: la mayoría de las búsquedas reales son "precio de…" y "cuánto cuesta…" (Search Console).
+const base = `${p.tituloSeo} en Cuenca: Precio ${pr.desde ? 'desde ' : ''}${precio(pr.valor)}`;
+const title = `${base} | Accu-Lab`.length <= 65 ? `${base} | Accu-Lab` : base;
 const total = cs.reduce((a, c) => a + c.precio, 0);
+// Pregunta de precio generada desde el catálogo (nunca se desincroniza). Va primera en el acordeón y en el FAQPage.
+const detalle = cs.map((c) => `${c.nombre} ${precio(c.precio)}`).join('; ');
+const respuestaPrecio = cs.length === 1
+  ? `En Accu-Lab cuesta ${precio(pr.valor)}.`
+  : p.modoPrecio === 'suma'
+    ? `En Accu-Lab cuesta ${precio(total)} en total: ${detalle}.`
+    : `En Accu-Lab cuesta desde ${precio(pr.valor)}, según la prueba: ${detalle}.`;
+const faqs = [
+  { p: `${p.h1}: ¿cuánto cuesta en Cuenca?`, r: `${respuestaPrecio} Es un precio referencial en dólares: confírmalo por WhatsApp al agendar.` },
+  ...p.faqs,
+];
 const complementos = (p.complementos ?? []).map(examen);
 const relacionados = p.relacionados.map((s) => paginaBySlug(s)!);
 const paquetes = paquetesDePagina(p);
@@ -35,7 +47,7 @@ const schema = medicalWebPageSchema({
 });
 
 // FAQPage: las preguntas son visibles en la página (acordeón), requisito de Google.
-const faqLd = p.faqs.length > 0 ? faqSchema(p.faqs) : null;
+const faqLd = faqSchema(faqs);
 
 // Service + Offer: el precio del examen como dato estructurado propio de esta URL.
 const servicioLd = examenServiceSchema({
@@ -43,7 +55,7 @@ const servicioLd = examenServiceSchema({
   categoria: nombreCategoria(p.categoria), desde: pr.desde,
 });
 
-const schemas = [schema, servicioLd, ...(faqLd ? [faqLd] : [])];
+const schemas = [schema, servicioLd, faqLd];
 ---
 <Layout title={title} description={p.descripcion} path={path} schemas={schemas} waMensaje={waMsg}
   crumbs={[{ name: 'Inicio', path: '/' }, { name: 'Exámenes', path: '/examenes' }, { name: p.h1, path }]}>
@@ -105,7 +117,7 @@ const schemas = [schema, servicioLd, ...(faqLd ? [faqLd] : [])];
       <p>Revisa el <a href={`/cotizar?add=${p.slug}`} data-examen={p.slug}>precio de {p.h1.toLowerCase().startsWith('examen') ? p.h1.toLowerCase() : `${p.h1.charAt(0).toLowerCase()}${p.h1.slice(1)}`} en nuestro cotizador</a> junto con otros exámenes.</p>
 
       <h2>Preguntas frecuentes</h2>
-      <Faq items={p.faqs} />
+      <Faq items={faqs} />
 
       <div class="note note--educativo mt-8" role="note">
         <Icon name="info" size={18} />

@@ -38,6 +38,7 @@ export const SANGRE_GENERAL: PaginaExamen[] = [
     ],
     faqs: [
       { p: '¿Hemograma y biometría hemática son lo mismo?', r: 'Sí. En Ecuador es común llamarlo biometría hemática; en otros lugares se usa hemograma o conteo sanguíneo completo. En nuestro cotizador aparece como "Hemograma".' },
+      { p: '¿La biometría hemática es en ayunas?', r: 'Por lo general no, si te haces solo la biometría. Si en la misma toma te harás glucosa o perfil lipídico, ven en ayunas de 8 a 12 horas.' },
       { p: '¿La biometría detecta anemia?', r: 'Aporta datos clave para que el médico valore una posible anemia, como la hemoglobina y el hematocrito. Para conocer la causa, a veces se piden además ferritina, hierro u otros estudios.' },
       { p: '¿Pueden hacerme la biometría a domicilio?', r: 'Sí, ofrecemos toma de muestras a domicilio. Escríbenos por WhatsApp para confirmar la cobertura en tu sector y el horario.' },
     ],

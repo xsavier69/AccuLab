@@ -8,7 +8,7 @@ import { parse } from 'node-html-parser';
 const DIST = 'dist';
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(DIST);
-const urlDe = (f) => { const r = '/' + path.relative(DIST, f).replace(/\.html$/, ''); return r === '/index' ? '/' : r; };
+const urlDe = (f) => { const r = '/' + path.relative(DIST, f).split(path.sep).join('/').replace(/\.html$/, ''); return r === '/index' ? '/' : r; };
 const existe = (u) => {
   const p = u.split('#')[0].split('?')[0];
   if (p === '/' ) return true;
@@ -46,7 +46,7 @@ for (const f of files) {
   const og = doc.querySelector('meta[property="og:url"]')?.getAttribute('content');
   if (can !== og) P(`canonical (${can}) ≠ og:url (${og})`);
   if (!noindex && can !== `https://acculab.bio${url === '/' ? '/' : url}`) P(`canonical inesperado ${can}`);
-  if (doc.querySelector('html')?.getAttribute('lang') !== 'es-EC') P('lang ≠ es-EC');
+  if (doc.querySelector('html')?.getAttribute('lang') !== (url === '/en' ? 'en' : 'es-EC')) P('lang inesperado');
   for (const m of ['keywords']) if (doc.querySelector(`meta[name=${m}]`)) P(`meta ${m} presente`);
   if (doc.querySelector('meta[name="twitter:creator"]')) P('twitter:creator presente');
   // Imágenes

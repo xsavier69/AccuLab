@@ -2,11 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/schema';
 import { RUTAS } from '../data/rutas';
-import { CATEGORIAS, EXAMENES, PAGINAS, PAQUETES, valorPaquete } from '../lib/catalogo';
+import { CATEGORIAS, EXAMENES, PAGINAS, PAQUETES, valorPaquete, precioPagina } from '../lib/catalogo';
 import { precio, waLink } from '../lib/site';
 
 const r = RUTAS.cotizar;
+// Respuestas directas a "¿cuánto cuesta…?" con precios tomados del catálogo.
+const FRECUENTES = ['biometria-hematica', 'glucosa', 'perfil-lipidico', 'examen-de-orina-emo', 'coproparasitario', 'prueba-de-embarazo-en-sangre', 'helicobacter-pylori', 'perfil-tiroideo', 'dengue', 'urocultivo']
+  .map((s) => { const p = PAGINAS.find((x) => x.slug === s)!; return { p, pr: precioPagina(p) }; });
+const valor = (slug: string) => precio(EXAMENES.find((e) => e.slug === slug)!.precio);
+const faqsPrecio = [
+  { p: '¿Cuánto cuesta un examen de sangre en Cuenca?', r: `Depende del examen. En Accu-Lab, por ejemplo, la glucosa cuesta ${valor('glucosa')} y la biometría hemática ${valor('hemograma')}. Son precios referenciales en dólares.` },
+  { p: '¿Cómo sé el total de mis exámenes?', r: 'Marca cada examen en esta lista: el total referencial se suma solo y puedes enviarlo por WhatsApp para confirmar valor y disponibilidad.' },
+  { p: '¿Necesito cita para hacerme los exámenes?', r: 'No. Puedes venir directamente en horario de atención a Consultorios El Batán, o escribirnos antes por WhatsApp para confirmar la preparación.' },
+];
 const cats = CATEGORIAS.map((c) => ({ ...c, items: EXAMENES.filter((e) => e.categoria === c.slug) }));
 // Datos mínimos para ?add= (páginas) y ?paquete= (paquetes)
 const datos = {
@@ -14,7 +25,7 @@ const datos = {
   paquetes: Object.fromEntries(PAQUETES.map((p) => { const v = valorPaquete(p); return [p.slug, { nombre: p.nombre, items: v.slugs, consultar: v.aConsultar }]; })),
 };
 ---
-<Layout title={r.title} description={r.description} path={r.path} catalogo hideWaFloat
+<Layout title={r.title} description={r.description} path={r.path} catalogo hideWaFloat schemas={[faqSchema(faqsPrecio)]}
   crumbs={[{ name: 'Inicio', path: '/' }, { name: 'Precios', path: '/cotizar' }]}>
   <PageHero title="Precios de exámenes de laboratorio en Cuenca"
     lead={`Consulta los precios de nuestros exámenes, selecciona los que necesitas y envíanos la lista por WhatsApp para confirmar valor y disponibilidad.`} />
@@ -52,6 +63,20 @@ const datos = {
         </section>
       ))}
       <p class="small muted mt-8">Todos los precios están en dólares y son referenciales. Confírmalos con nosotros antes de tu examen.</p>
+
+      <section class="cot-cat" aria-labelledby="cuanto-cuesta">
+        <h2 id="cuanto-cuesta">¿Cuánto cuestan los exámenes más solicitados?</h2>
+        <ul class="cot-items" role="list">
+          {FRECUENTES.map(({ p, pr }) => (
+            <li class="cot-frec"><a href={`/examenes/${p.slug}`}>{p.h1}: precio y preparación</a><span>{pr.desde ? 'desde ' : ''}{precio(pr.valor)}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cot-cat" aria-labelledby="dudas-precio">
+        <h2 id="dudas-precio">Preguntas sobre precios</h2>
+        <Faq items={faqsPrecio} />
+      </section>
     </div>
 
     <aside class="cot-summary" aria-labelledby="resumen-titulo">
@@ -99,6 +124,10 @@ const datos = {
   .cot-items { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
   .cot-item { display: flex; align-items: center; border-top: 1px solid var(--line); }
   .cot-item:first-child { border-top: 0; }
+  .cot-frec { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: 14px 16px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .cot-frec:first-child { border-top: 0; }
+  .cot-frec a { color: var(--primary); font-weight: 600; }
+  .cot-frec span { flex: none; font-weight: 600; }
   .cot-item label { flex: 1; display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-3); align-items: center; padding: 14px 16px; cursor: pointer; min-height: 56px; }
   .cot-item label:hover { background: var(--surface); }
   .cot-item input { width: 20px; height: 20px; accent-color: var(--primary); }

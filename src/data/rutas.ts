@@ -15,7 +15,7 @@ export const RUTAS: Record<string, Ruta> = {
     title: 'Laboratorio Clínico en Cuenca – Resultados en 24 h | Accu-Lab',
     description: 'Laboratorio clínico en Cuenca: consulta el precio de tu examen, recibe resultados en 24 h y pide toma a domicilio. En El Batán. Agenda por WhatsApp.',
     og: 'Laboratorio clínico en Cuenca con resultados en 24 horas',
-    lastmod: '2026-11-21',
+    lastmod: '2026-11-28',
   },
   examenes: {
     path: '/examenes',
@@ -75,10 +75,10 @@ export const RUTAS: Record<string, Ruta> = {
   },
   cotizar: {
     path: '/cotizar',
-    title: 'Precios de Exámenes de Laboratorio en Cuenca | Accu-Lab',
-    description: 'Precios de exámenes de laboratorio en Cuenca: sangre, orina, heces y hormonas. Arma tu cotización y envíala por WhatsApp a Accu-Lab, en El Batán.',
+    title: 'Precios de Exámenes de Sangre y Laboratorio en Cuenca | Accu-Lab',
+    description: '¿Cuánto cuesta un examen de sangre en Cuenca? Precios desde $1.00 de sangre, orina, heces y hormonas. Cotiza y envía tu lista por WhatsApp a Accu-Lab.',
     og: 'Precios de exámenes de laboratorio en Cuenca',
-    lastmod: '2026-09-24',
+    lastmod: '2026-11-28',
   },
   nosotros: {
     path: '/nosotros',
@@ -111,7 +111,7 @@ export const RUTAS: Record<string, Ruta> = {
   en: {
     path: '/en',
     title: 'Medical Lab in Cuenca, Ecuador: Tests, Prices & Hours | Accu-Lab',
-    description: 'Accu-Lab medical laboratory in El Batán, Cuenca: blood, urine and stool tests with prices in USD, results in 24 h, no appointment needed.',
+    description: 'Accu-Lab medical laboratory in El Batán, Cuenca, Ecuador: blood, urine and stool tests with prices in USD, results in 24 h, no appointment needed.',
     og: 'Medical laboratory in Cuenca, Ecuador',
     lastmod: '2026-11-23',
   },

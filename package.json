@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "verify:precios": "node scripts/verificar-precios.mjs",
     "qa": "node scripts/qa-crawl.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "validar:schema": "bash scripts/validar-schema.sh"
   },
   "dependencies": {

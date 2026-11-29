@@ -11,7 +11,12 @@ export function labSchema(conCatalogo = false) {
     '@type': ['MedicalBusiness', 'DiagnosticLab'],
     '@id': LAB_ID,
     name: 'Accu-Lab Laboratorio Clínico',
-    alternateName: 'Accu-Lab',
+    // Variantes con las que la gente busca la marca (Search Console).
+    alternateName: ['Accu-Lab', 'Acculab', 'Accu Lab'],
+    description: 'Laboratorio clínico en El Batán, Cuenca (Ecuador), desde 2010: exámenes de sangre, orina, heces, hormonas e infecciosas, sin cita previa y con toma de muestras a domicilio sin costo adicional.',
+    priceRange: `$${Math.min(...EXAMENES.map((e) => e.precio)).toFixed(2)} - $${Math.max(...EXAMENES.map((e) => e.precio)).toFixed(2)}`,
+    currenciesAccepted: 'USD',
+    contactPoint: SITE.telefonos.map((t) => ({ '@type': 'ContactPoint', telephone: t.tel, contactType: 'customer service', areaServed: 'EC', availableLanguage: 'es' })),
     url: `${U}/`,
     logo: `${U}/assets/logo.png`,
     image: `${U}/assets/portada.webp`,
@@ -57,6 +62,20 @@ export function labSchema(conCatalogo = false) {
     };
   }
   return lab;
+}
+
+/** Entidad del sitio (solo en la home): nombre que muestran los buscadores junto al resultado. */
+export function webSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${U}/#website`,
+    url: `${U}/`,
+    name: 'Accu-Lab',
+    alternateName: ['Accu-Lab Laboratorio Clínico', 'Acculab'],
+    inLanguage: 'es-EC',
+    publisher: { '@id': LAB_ID },
+  };
 }
 
 export interface Crumb { name: string; path: string }

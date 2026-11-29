@@ -4,5 +4,6 @@ Disallow: /_styleguide
 
 # Resumen del sitio para asistentes de IA: https://llmstxt.org/
 # https://acculab.bio/llms.txt
+# https://acculab.bio/llms-full.txt
 
 Sitemap: https://acculab.bio/sitemap.xml
